@@ -1,0 +1,60 @@
+select First_Name, Last_Name from Employees where department_id_fk = 1
+union
+select Customer_FN, Customer_LN from Customers
+
+
+
+select Sales.Order_ID, Employees.First_Name as Employee_First_Name, Employees.Last_Name as Employee_Last_Name, Customers.Customer_FN as Customer_First_Name, Customers.Customer_LN as Customer_Last_Name
+from ((Sales
+inner join Employees on Sales.Employee_id_fk3 = Employees.employee_id)
+inner join Customers on Customers.customer_id = Sales.customer_id)
+where Employee_id_fk3 between 1 and 100
+;
+
+select Sales.Order_ID, concat(concat(Employees.First_Name, ' '), Employees.Last_Name) as Employee_Name, 
+    concat(concat(Customers.Customer_FN, ' '), Customers.Customer_LN) as Customer_Name
+from ((Sales
+inner join Employees on Sales.Employee_id_fk3 = Employees.employee_id)
+inner join Customers on Customers.customer_id = Sales.customer_id)
+where Employee_id_fk3 between 1 and 100
+;
+
+
+
+select Sales.Order_ID, concat(concat(Employees.First_Name, ' '), Employees.Last_Name) as Sales_Rep, 
+    concat(concat(Customers.Customer_FN, ' '), Customers.Customer_LN) as Customer,
+    Sales.P1_Order_Amount as Product_1_Amount, 
+    Sales.P2_Order_Amount as Product_2_Amount, 
+    Sales.P3_Order_Amount as Product_3_Amount, 
+    Sales.P4_Order_Amount as Product_4_Amount, 
+    Sales.P5_Order_Amount as Product_5_Amount,
+    Sales.P1_Order_Amount + Sales.P2_Order_Amount + Sales.P3_Order_Amount + Sales.P4_Order_Amount + Sales.P5_Order_Amount as Total
+from ((Sales
+inner join Employees on Sales.Employee_id_fk3 = Employees.employee_id)
+inner join Customers on Customers.customer_id = Sales.customer_id)
+where Employee_id_fk3 between 1 and 100
+;
+
+
+Create view Detailed_Sales as
+select Sales.Order_ID, concat(concat(Employees.First_Name, ' '), Employees.Last_Name) as Sales_Rep, 
+    concat(concat(Customers.Customer_FN, ' '), Customers.Customer_LN) as Customer,
+    Sales.P1_Order_Amount as Product_1_Amount, 
+    Sales.P2_Order_Amount as Product_2_Amount, 
+    Sales.P3_Order_Amount as Product_3_Amount, 
+    Sales.P4_Order_Amount as Product_4_Amount, 
+    Sales.P5_Order_Amount as Product_5_Amount,
+    Sales.P1_Order_Amount + Sales.P2_Order_Amount + Sales.P3_Order_Amount + Sales.P4_Order_Amount + Sales.P5_Order_Amount as Total
+from ((Sales
+inner join Employees on Sales.Employee_id_fk3 = Employees.employee_id)
+inner join Customers on Customers.customer_id = Sales.customer_id)
+where Employee_id_fk3 between 1 and 100
+;
+
+Select sum(total) from Detailed_Sales;
+
+
+Select sum(total) from Detailed_Sales_Department1
+union
+select sum(total) from Detailed_Sales_Department2
+;
